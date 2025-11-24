@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MT BANED WHATSAPP</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+
+       
+
+        body {
+
+            background-color: #111;
+
+            color: #fff;
+
+            overflow-x: hidden;
+
+            min-height: 100vh;
+
+            position: relative;
+
+        }
+
+       
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 20px;
+
+            z-index: 1;
+
+            position: relative;
+
+        }
+
+       
+
+        .header-section {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 30px;
+
+            padding: 20px;
+
+            background-color: rgba(0, 0, 0, 0.7);
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 15px rgba(0, 128, 0, 0.5);
+
+        }
+
+       
+
+        .profile-section {
+
+            flex: 0 0 250px;
+
+            text-align: center;
+
+        }
+
+       
+
+        .profile-image {
+
+            width: 200px;
+
+            height: 200px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            border: 5px solid #25D366;
+
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.7);
+
+        }
+
+       
+
+        .title-section {
+
+            flex: 1;
+
+            padding-left: 30px;
+
+        }
+
+       
+
+        h1 {
+
+            font-size: 2.5rem;
+
+            margin-bottom: 10px;
+
+            color: #25D366;
+
+            text-shadow: 0 0 10px rgba(37, 211, 102, 0.7);
+
+        }
+
+       
+
+        h2 {
+
+            font-size: 1.5rem;
+
+            margin-bottom: 20px;
+
+            color: #fff;
+
+        }
+
+       
+
+        .creator {
+
+            font-size: 1.2rem;
+
+            color: #25D366;
+
+            margin-top: 10px;
+
+        }
+
+       
+
+        .form-container {
+
+            background-color: rgba(0, 0, 0, 0.8);
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+
+            margin-bottom: 30px;
+
+        }
+
+       
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+       
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+            color: #25D366;
+
+        }
+
+       
+
+        input, select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border-radius: 5px;
+
+            border: 1px solid #25D366;
+
+            background-color: rgba(255, 255, 255, 0.1);
+
+            color: #fff;
+
+            font-size: 1rem;
+
+        }
+
+       
+
+        input:focus, select:focus {
+
+            outline: none;
+
+            box-shadow: 0 0 5px #25D366;
+
+        }
+
+       
+
+        .language-options {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+            gap: 10px;
+
+            margin-top: 10px;
+
+        }
+
+       
+
+        .language-option {
+
+            background-color: rgba(37, 211, 102, 0.2);
+
+            padding: 10px;
+
+            border-radius: 5px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: all 0.3s;
+
+            border: 1px solid transparent;
+
+        }
+
+       
+
+        .language-option:hover {
+
+            background-color: rgba(37, 211, 102, 0.4);
+
+            transform: translateY(-3px);
+
+        }
+
+       
+
+        .language-option.active {
+
+            background-color: rgba(37, 211, 102, 0.6);
+
+            border: 1px solid #25D366;
+
+        }
+
+       
+
+        .message-preview {
+
+            background-color: rgba(0, 0, 0, 0.7);
+
+            padding: 20px;
+
+            border-radius: 5px;
+
+            margin-top: 20px;
+
+            max-height: 300px;
+
+            overflow-y: auto;
+
+            display: none;
+
+        }
+
+       
+
+        .btn {
+
+            background-color: #25D366;
+
+            color: #fff;
+
+            border: none;
+
+            padding: 12px 30px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 1.1rem;
+
+            font-weight: bold;
+
+            transition: all 0.3s;
+
+            display: block;
+
+            margin: 20px auto 0;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+        }
+
+       
+
+        .btn:hover {
+
+            background-color: #128C7E;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+
+        }
+
+       
+
+        .btn:disabled {
+
+            background-color: #555;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+            box-shadow: none;
+
+        }
+
+       
+
+        .marquee {
+
+            background-color: rgba(37, 211, 102, 0.2);
+
+            padding: 10px;
+
+            margin-bottom: 20px;
+
+            overflow: hidden;
+
+            white-space: nowrap;
+
+            border-radius: 5px;
+
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.3);
+
+        }
+
+       
+
+        .marquee-text {
+
+            display: inline-block;
+
+            padding-left: 100%;
+
+            animation: marquee 15s linear infinite;
+
+            color: #25D366;
+
+            font-weight: bold;
+
+            font-size: 1.2rem;
+
+        }
+
+       
+
+        @keyframes marquee {
+
+            0% {
+
+                transform: translate(0, 0);
+
+            }
+
+            100% {
+
+                transform: translate(-100%, 0);
+
+            }
+
+        }
+
+       
+
+        .social-links {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            padding: 20px;
+
+            background-color: rgba(0, 0, 0, 0.7);
+
+            border-radius: 10px;
+
+        }
+
+       
+
+        .social-links h3 {
+
+            margin-bottom: 15px;
+
+            color: #25D366;
+
+        }
+
+       
+
+        .social-links a {
+
+            display: inline-block;
+
+            margin: 0 10px;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            padding: 8px 15px;
+
+            border-radius: 5px;
+
+            background-color: rgba(37, 211, 102, 0.3);
+
+            transition: all 0.3s;
+
+        }
+
+       
+
+        .social-links a:hover {
+
+            background-color: rgba(37, 211, 102, 0.6);
+
+            transform: translateY(-3px);
+
+        }
+
+       
+
+        .popup {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-color: rgba(0, 0, 0, 0.8);
+
+            z-index: 1000;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+       
+
+        .popup-content {
+
+            background-color: #111;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            max-width: 500px;
+
+            width: 90%;
+
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+
+            border: 2px solid #25D366;
+
+        }
+
+       
+
+        .popup h2 {
+
+            color: #25D366;
+
+            margin-bottom: 20px;
+
+            font-size: 1.8rem;
+
+        }
+
+       
+
+        .popup p {
+
+            margin-bottom: 20px;
+
+            font-size: 1.2rem;
+
+        }
+
+       
+
+        .close-popup {
+
+            background-color: #25D366;
+
+            color: #fff;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+       
+
+        /* Hapus kontrol musik */
+
+        .music-controls {
+
+            display: none;
+
+        }
+
+       
+
+        @media (max-width: 768px) {
+
+            .header-section {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+           
+
+            .profile-section {
+
+                margin-bottom: 20px;
+
+            }
+
+           
+
+            .title-section {
+
+                padding-left: 0;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Audio Element untuk Musik - dengan autoplay dan muted untuk menghindari pembatasan browser -->
+
+    <audio id="backgroundMusic" loop autoplay muted>
+
+        <source src="https://files.catbox.moe/1cmek4.mp4" type="audio/mp4">
+
+        Browser Anda tidak mendukung elemen audio.
+
+    </audio>
+
+   
+
+    <div class="marquee">
+
+        <div class="marquee-text">ℕ𝔾𝔾𝕂 𝕌𝕊𝔸ℍ ℕ𝔾𝔼𝔹𝔸ℕ𝔼𝔻 𝕎ℍ𝔸𝕋𝕊𝔸ℙℙ 𝕆ℝ𝔸ℕ𝔾 𝕃𝔸𝕀ℕ 𝔻𝔸ℍ</div>
+
+    </div>
+
+   
+
+    <div class="container">
+
+        <div class="header-section">
+
+            <div class="profile-section">
+
+                <img src="https://files.catbox.moe/7903q1.jpg" alt="Profil MT Baned WhatsApp" class="profile-image">
+
+            </div>
+
+            <div class="title-section">
+
+                <h1>MT BANED WHATSAPP</h1>
+
+                <h2>SELAMAT DATANG DI WEBSITE MT BANDED WHATSAPP</h2>
+
+                <p class="creator">WEBSITE INI DI CIPTAKAN OLEH KIKY MARKET STORE</p>
+
+            </div>
+
+        </div>
+
+       
+
+        <div class="form-container">
+
+            <div class="form-group">
+
+                <label for="name">SILAHKAN MASUKAN NAMA ANDA</label>
+
+                <input type="text" id="name" placeholder="Contoh: Agus">
+
+            </div>
+
+           
+
+            <div class="form-group">
+
+                <label for="phone">SILAHKAN MASUKAN NOMOR YANG TEREKENA BANED</label>
+
+                <input type="text" id="phone" placeholder="+62XXXXXXXX">
+
+            </div>
+
+           
+
+            <div class="form-group">
+
+                <label>PILIH SALAH SATU BAHASA YANG INGIN ANDA GUNAKAN</label>
+
+                <div class="language-options">
+
+                    <div class="language-option" data-lang="indonesia">INDONESIA</div>
+
+                    <div class="language-option" data-lang="inggris">INGGRIS</div>
+
+                    <div class="language-option" data-lang="meksiko">MEKSIKO</div>
+
+                    <div class="language-option" data-lang="jepang">JEPANG</div>
+
+                    <div class="language-option" data-lang="korea">KOREA</div>
+
+                </div>
+
+            </div>
+
+           
+
+            <div class="message-preview" id="messagePreview">
+
+                <!-- Teks akan ditampilkan di sini -->
+
+            </div>
+
+           
+
+            <button class="btn" id="sendBtn" disabled>KIRIM</button>
+
+        </div>
+
+       
+
+        <div class="social-links">
+
+            <h3>𝐒𝐔𝐏𝐏𝐎𝐑𝐓 𝐒𝐀𝐘𝐀:</h3>
+
+            <a href="https://www.tiktok.com/@kikymarket?_t=ZS-9032yUa2sFT&_r=1" target="_blank">TikTok</a>
+
+            <a href="https://saweria.co/KYMODEVIP" target="_blank">Donasi</a>
+
+            <a href="https://www.instagram.com/kyxploit?igsh=MWI5Y3Y5eWtyZWNzOQ==" target="_blank">Instagram</a>
+
+        </div>
+
+    </div>
+
+   
+
+    <!-- Hapus kontrol musik -->
+
+   
+
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <h2>𝙲𝙷𝙴𝙺 𝙽𝙾𝚃𝙸𝙵 𝙶𝙼𝙰𝙸𝙻𝙼𝚄 𝙱𝙰𝙽𝙶☠️☠️☠️</h2>
+
+            <p>Laporan telah dikirim ke WhatsApp Support!</p>
+
+            <button class="close-popup" id="closePopup">Tutup</button>
+
+        </div>
+
+    </div>
+
+   
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const nameInput = document.getElementById('name');
+
+            const phoneInput = document.getElementById('phone');
+
+            const languageOptions = document.querySelectorAll('.language-option');
+
+            const messagePreview = document.getElementById('messagePreview');
+
+            const sendBtn = document.getElementById('sendBtn');
+
+            const popup = document.getElementById('popup');
+
+            const closePopup = document.getElementById('closePopup');
+
+           
+
+            // Elemen musik
+
+            const backgroundMusic = document.getElementById('backgroundMusic');
+
+           
+
+            let selectedLanguage = '';
+
+           
+
+            // Teks untuk setiap bahasa
+
+            const messages = {
+
+                indonesia: `YANG TERHORMAT WHATSAPP DEVELOPER
+
+"Dengan ini, saya melaporkan bahwa akun WhatsApp dengan nomor [NOMOR] telah melakukan pelanggaran terhadap aturan dan pedoman komunitas WhatsApp. Pelanggaran yang dilakukan termasuk [spam, phishing, atau konten ilegal,video pembunuhan,mutilasi].
+
+saya termasuk korban pelaku tersebut,saya harap anda memblokir nomor tersebut agar tidak ada korban lain
+
+Saya meminta pihak WhatsApp untuk mengambil tindakan yang sesuai terhadap akun tersebut dan memblokirnya jika diperlukan. Saya juga meminta agar pihak WhatsApp dapat memberikan informasi lebih lanjut tentang proses penanganan laporan ini.
+
+hormat saya
+
+[NAMA]"`,
+
+               
+
+                inggris: `"I am writing to report a case of online gambling scam involving the number [NOMOR]. As online gambling is illegal in several countries, including India, Saudi Arabia, South Korea, and Indonesia, I urge you to take immediate action to block this number and prevent further financial losses to innocent individuals.
+
+Thank you for your prompt attention to this matter.
+
+Sincerely,
+
+[NAMA]"`,
+
+               
+
+                meksiko: `Por la presente, denuncio un caso de acoso forzado a mayores de 18 años por parte de [NOMOR]. He sido víctima de videovigilancia forzada para adultos. Este agresor me amenazó y me siento incómodo y amenazado. Me obligaron a enviar un video de mi cuerpo. Si no lo hacía, me mataría. Tengo mucho miedo. Les pido que bloqueen este número para que no me amenace. Gracias por su atención y ayuda en la gestión de esta denuncia. Atentamente, [NAMA]`,
+
+               
+
+                jepang: `WhatsApp開発者の皆様、こんにちは。[NOMOR]という番号による違法なWhatsAppボットとスパム行為についてご報告いたします。このボットは、私だけでなく、おそらく他のユーザーにも迷惑で嫌がらせ的なスパムメッセージを送信しています。 WhatsAppまたは関係当局に対し、このボットとスパム行為の加害者に対して適切な措置を講じるよう要請します。また、さらなる被害を防ぐため、このボットに関連付けられているアカウントまたは電話番号をブロックするよう要請します。 この報告が、WhatsAppユーザーへのさらなる被害防止に役立つことを願っております。 この報告へのご対応にご協力いただき、誠にありがとうございます。 よろしくお願いいたします。 [NAMA]`,
+
+               
+
+                korea: `[NOMOR]번으로 이루어진 사기성 상품 구매를 신고합니다. 판매자와 구매 거래를 했지만, [$500]을 결제한 후 상품이 배송되지 않았고, 가해자가 제 번호를 차단했습니다. 판매자에게 연락하여 환불이나 상품 배송을 요청했지만, 판매자로부터 아무런 답변이나 조치를 받지 못했습니다. 사기 피해를 입었다고 생각하며, 관계 당국이나 관련 기관에 판매자에게 적절한 조치를 취해 줄 것을 요청합니다. 그러나 지역 경찰이 제 신고를 무시했습니다. 이 신고가 더 이상의 피해를 막고 제 돈을 환불해 주시길 바랍니다. 신고 처리에 협조해 주셔서 감사합니다. 감사합니다. [NAMA]`
+
+            };
+
+           
+
+            // Fungsi untuk memulai musik dengan autoplay
+
+            function startMusic() {
+
+                // Coba putar musik
+
+                const playPromise = backgroundMusic.play();
+
+               
+
+                if (playPromise !== undefined) {
+
+                    playPromise.then(_ => {
+
+                        // Musik berhasil diputar
+
+                        console.log("Musik berhasil diputar");
+
+                        // Hapus muted setelah musik mulai diputar
+
+                        backgroundMusic.muted = false;
+
+                    }).catch(error => {
+
+                        // Autoplay diblokir, coba lagi dengan interaksi pengguna
+
+                        console.log("Autoplay diblokir, menunggu interaksi pengguna");
+
+                       
+
+                        // Tambahkan event listener untuk interaksi pertama pengguna
+
+                        document.addEventListener('click', function enableAudio() {
+
+                            backgroundMusic.play().then(() => {
+
+                                backgroundMusic.muted = false;
+
+                                console.log("Musik berhasil diputar setelah interaksi pengguna");
+
+                            });
+
+                            // Hapus event listener setelah digunakan
+
+                            document.removeEventListener('click', enableAudio);
+
+                        }, { once: true });
+
+                    });
+
+                }
+
+            }
+
+           
+
+            // Mulai musik saat halaman dimuat
+
+            startMusic();
+
+           
+
+            // Event listener untuk pilihan bahasa
+
+            languageOptions.forEach(option => {
+
+                option.addEventListener('click', function() {
+
+                    // Hapus kelas aktif dari semua opsi
+
+                    languageOptions.forEach(opt => opt.classList.remove('active'));
+
+                   
+
+                    // Tambahkan kelas aktif ke opsi yang dipilih
+
+                    this.classList.add('active');
+
+                   
+
+                    // Simpan bahasa yang dipilih
+
+                    selectedLanguage = this.getAttribute('data-lang');
+
+                   
+
+                    // Perbarui pratinjau pesan
+
+                    updateMessagePreview();
+
+                });
+
+            });
+
+           
+
+            // Fungsi untuk memperbarui pratinjau pesan
+
+            function updateMessagePreview() {
+
+                const name = nameInput.value.trim();
+
+                const phone = phoneInput.value.trim();
+
+               
+
+                if (name && phone && selectedLanguage) {
+
+                    let message = messages[selectedLanguage];
+
+                    message = message.replace(/\[NOMOR\]/g, phone);
+
+                    message = message.replace(/\[NAMA\]/g, name);
+
+                   
+
+                    messagePreview.innerHTML = `<pre>${message}</pre>`;
+
+                    messagePreview.style.display = 'block';
+
+                    sendBtn.disabled = false;
+
+                } else {
+
+                    messagePreview.style.display = 'none';
+
+                    sendBtn.disabled = true;
+
+                }
+
+            }
+
+           
+
+            // Event listener untuk input nama dan nomor
+
+            nameInput.addEventListener('input', updateMessagePreview);
+
+            phoneInput.addEventListener('input', updateMessagePreview);
+
+           
+
+            // Event listener untuk tombol kirim
+
+            sendBtn.addEventListener('click', function() {
+
+                const name = nameInput.value.trim();
+
+                const phone = phoneInput.value.trim();
+
+               
+
+                if (name && phone && selectedLanguage) {
+
+                    // Membuat pesan untuk dikirim
+
+                    let message = messages[selectedLanguage];
+
+                    message = message.replace(/\[NOMOR\]/g, phone);
+
+                    message = message.replace(/\[NAMA\]/g, name);
+
+                   
+
+                    // Membuat email
+
+                    const subject = `LAPORAN PENYALAHGUNAAN WHATSAPP - ${phone}`;
+
+                    const emailBody = encodeURIComponent(message);
+
+                   
+
+                    // Alamat email tujuan
+
+                    const emails = [
+
+                        '678886347952793@support.whatsapp.com',
+
+                        'support@support.whatsapp.com',
+
+                        'support@in.whatsapp.com',
+
+                        'smb@support.whatsapp.com',
+
+                        'businesscomplaints@support.whatsapp.com'
+
+                    ];
+
+                   
+
+                    // Membuka aplikasi email default dengan data yang sudah diisi
+
+                    const mailtoLink = `mailto:${emails[0]}?cc=${emails.slice(1).join(',')}&subject=${encodeURIComponent(subject)}&body=${emailBody}`;
+
+                    window.location.href = mailtoLink;
+
+                   
+
+                    // Tampilkan popup
+
+                    setTimeout(() => {
+
+                        popup.style.display = 'flex';
+
+                    }, 1000);
+
+                }
+
+            });
+
+           
+
+            // Event listener untuk menutup popup
+
+            closePopup.addEventListener('click', function() {
+
+                popup.style.display = 'none';
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
